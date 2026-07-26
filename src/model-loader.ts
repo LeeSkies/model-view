@@ -123,11 +123,12 @@ function inspectObject(object: THREE.Object3D): ModelStats {
   return stats
 }
 
-function improveSceneMaterials(object: THREE.Object3D) {
+export function improveSceneMaterials(object: THREE.Object3D) {
   object.traverse((child) => {
     if (!(child instanceof THREE.Mesh)) return
     child.castShadow = false
     child.receiveShadow = false
+    const hasVertexColors = child.geometry.hasAttribute('color')
 
     const materials = Array.isArray(child.material)
       ? child.material
@@ -135,6 +136,32 @@ function improveSceneMaterials(object: THREE.Object3D) {
 
     materials.forEach((material) => {
       if ('side' in material) material.side = THREE.DoubleSide
+
+      if (material instanceof THREE.MeshStandardMaterial) {
+        material.vertexColors = hasVertexColors
+
+        const emissive = material.emissive
+        const isNeutralEmission =
+          Math.max(emissive.r, emissive.g, emissive.b) -
+            Math.min(emissive.r, emissive.g, emissive.b) <
+          0.01
+        const isStrongEmission =
+          Math.max(emissive.r, emissive.g, emissive.b) > 0.25
+
+        // Some scanning pipelines export a strong, textureless white emission
+        // alongside COLOR_0. It flattens the vertex color to nearly pure white.
+        if (
+          hasVertexColors &&
+          !material.emissiveMap &&
+          isNeutralEmission &&
+          isStrongEmission
+        ) {
+          material.emissive.set(0x000000)
+          material.emissiveIntensity = 0
+        }
+
+        material.needsUpdate = true
+      }
     })
   })
 }

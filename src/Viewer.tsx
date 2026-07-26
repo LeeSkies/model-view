@@ -107,8 +107,8 @@ function SceneContent({ model, pointScale, resetSignal }: SceneContentProps) {
 
   return (
     <>
-      <hemisphereLight intensity={1.8} color="#ffffff" groundColor="#2f302a" />
-      <directionalLight position={[4, 7, 5]} intensity={2.2} />
+      <hemisphereLight intensity={0.9} color="#fffdf7" groundColor="#34352f" />
+      <directionalLight position={[4, 7, 5]} intensity={1.15} />
       <primitive object={model.object} />
       <TouchControls controls={controls} />
       <FrameModel
