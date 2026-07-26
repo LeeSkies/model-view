@@ -165,11 +165,11 @@ export default function App() {
       )}
 
       <header className="topbar">
-        <button className="brand" type="button" onClick={clearModel} aria-label="Model View home">
+        <button className="brand" type="button" onClick={clearModel} aria-label="3D Viewer home">
           <span className="brand-mark">
             <Box size={19} strokeWidth={2.2} />
           </span>
-          <span>Model View</span>
+          <span>3D Viewer</span>
         </button>
 
         {model && (

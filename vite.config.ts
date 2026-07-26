@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: '/model-view/',
+  base: '/3d-viewer/',
   build: {
     rollupOptions: {
       output: {
@@ -22,15 +22,15 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'Model View',
-        short_name: 'Model View',
+        name: '3D Viewer',
+        short_name: '3D Viewer',
         description: 'A private, focused 3D file viewer.',
         theme_color: '#11110f',
         background_color: '#11110f',
         display: 'standalone',
         orientation: 'any',
-        start_url: '/model-view/',
-        scope: '/model-view/',
+        start_url: '/3d-viewer/',
+        scope: '/3d-viewer/',
         icons: [
           {
             src: 'icon-192.png',

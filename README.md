@@ -1,4 +1,4 @@
-# Model View
+# 3D Viewer
 
 A focused, mobile-first 3D file viewer built with React, React Three Fiber, and Three.js.
 
